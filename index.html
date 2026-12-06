@@ -47,17 +47,51 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; overflow: hidden; background-color: #001f40; }
-    iframe { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none; display: block; }
+    iframe { position: fixed; top: 0; left: 0; width: 100vw; height: calc(100vh - 90px); border: none; display: block; }
+
+    /* ================= ESPACIO PUBLICITARIO (PASO 2 - BAJO TU DOMINIO VERIFICADO) =================
+       Este banner vive en index.html (fuera del iframe de Apps Script), bajo dcenviosnacionales.com.
+       Cuando tengas tu proveedor (AdSense u otro), reemplaza el <span class="ad-placeholder"> de abajo
+       por el <script>/<ins> que te entregue. No requiere tocar el iframe ni Apps Script. */
+    #adBannerIndex {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 90px;
+      background: #f1f5f9;
+      border-top: 2px solid #0077ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 10;
+    }
+    #adBannerIndex .ad-placeholder {
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    @media (max-width: 600px) {
+      iframe { height: calc(100vh - 60px); }
+      #adBannerIndex { height: 60px; }
+    }
   </style>
 </head>
 <body>
 
   <!-- REEMPLAZA EL ENLACE DE ABAJO POR TU URL /exec DE APPS SCRIPT -->
   <iframe 
-    src="https://script.google.com/macros/s/AKfycbwt6kqYLJW-8874lmohb85nntTuNcFonuPH1SCLS_1755IgYhGoYtFDK7RjOwXucmr04w/exec" 
+    src="https://script.google.com/macros/s/AKfycbx7xd9n28tki3BFfoPsGn8XOZkM16zFYtuE_KPs7MnHwvTewfGEQutbJvCbm3WbKLC8kA/exec" 
     title="Sistema DC Envíos Nacionales"
     allow="clipboard-read; clipboard-write">
   </iframe>
+
+  <!-- ESPACIO PUBLICITARIO (PASO 2): reemplaza el contenido de #adBannerIndex por el script de tu proveedor -->
+  <div id="adBannerIndex">
+    <span class="ad-placeholder">Espacio Publicitario</span>
+  </div>
 
   <noscript>
     <h1>DC Envíos Nacionales</h1>
