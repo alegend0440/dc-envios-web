@@ -73,9 +73,24 @@
       font-weight: 700;
       letter-spacing: 0.3px;
     }
+    #linkPrivacidad {
+      position: fixed;
+      right: 10px;
+      bottom: 94px;
+      z-index: 11;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-decoration: none;
+      background: rgba(255,255,255,0.85);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    #linkPrivacidad:hover { color: #0077ff; }
     @media (max-width: 600px) {
       iframe { height: calc(100vh - 60px); }
       #adBannerIndex { height: 60px; }
+      #linkPrivacidad { bottom: 64px; }
     }
   </style>
 </head>
@@ -92,6 +107,9 @@
   <div id="adBannerIndex">
     <span class="ad-placeholder">Espacio Publicitario</span>
   </div>
+
+  <!-- REQUISITO DE ADSENSE: enlace visible a la Política de Privacidad, en el dominio raíz -->
+  <a id="linkPrivacidad" href="https://dcenviosnacionales.com/privacidad.html">Política de Privacidad</a>
 
   <noscript>
     <h1>DC Envíos Nacionales</h1>
